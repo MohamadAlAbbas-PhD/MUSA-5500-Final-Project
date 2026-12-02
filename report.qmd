@@ -40,11 +40,13 @@ This project asks three questions:
 
 **Prediction.** I predicted cluster anemia with a **random forest** and compared it with a **linear regression** baseline, using an 80/20 train/test split, 5-fold cross-validation, and grid search. Predictors were open defecation, malaria, the rainfall anomaly, typical rainfall, wealth, maternal education, urban status, and a **spatial lag**: mean anemia among the 10 nearest *training* clusters, so the test set never leaks into the features. Permutation importance ranked the predictors, and out-of-fold predictions were mapped by region to show where the model fails.
 
-**Privacy and publication.** DHS terms forbid redistributing microdata or GPS coordinates. All cluster-level data therefore stay offline. The website shows only aggregates: ~23 km H3 hexagons containing at least 3 clusters, and admin-1 regions with at least 5 clusters. The open MAP and CHIRPS rasters are shown in full. The site uses `folium` for interactive maps and `Altair` for linked charts.
+**Privacy and publication.** DHS terms forbid redistributing microdata or GPS coordinates. All cluster-level data therefore stay offline. The website shows only aggregates: ~23 km H3 hexagons containing at least 3 clusters, and admin-1 regions with at least 5 clusters. The open MAP and CHIRPS rasters are shown in full. The analysis is written as six Jupyter notebooks. Following the Week 12 workflow, the results are published as a multi-page Quarto site on GitHub Pages, with `folium` maps, `Altair` linked charts, and a standalone HTML/CSS/JavaScript story website built with Leaflet.
 
 ## Results
 
 **Overlap (Q1).** Anemia is high almost everywhere: **64%** of children in the average cluster. Across hexagons, anemia is strongly correlated with malaria (r = 0.63) but only weakly with open defecation (r = 0.13). Open defecation and malaria are barely related to each other (r = 0.11), so places with both are a distinct subgroup rather than the norm. Of the 325 regions with enough data, those with all three measures above the median are concentrated in **West Africa**: Burkina Faso (13 regions), Liberia (11), Benin and Nigeria (9 each), Ghana (7), and Togo (5). Outside West Africa, only Mozambique has a notable group (5).
+
+![Open defecation, malaria and child anemia by hexagon (~23 km; hexagons with 3 or more DHS clusters).](images/report_three_maps.png){width=100%}
 
 **Profiles and hotspots (Q2).** The five k-means profiles are:
 
@@ -66,4 +68,5 @@ Malaria, open defecation, and child anemia overlap in a clearly defined belt of 
 
 **Limitations.** The data are cross-sectional and pool surveys from 2000–2021. Malaria comes from modelled surfaces rather than measurements. Cluster anemia rates rest on small samples. GPS displacement blurs the raster extraction. Five sub-Saharan countries drop out for lack of GPS or hemoglobin data. Future work could add deworming and diet indicators, model each survey round separately to track change over time, and use spatial cross-validation (holding out whole regions) for a stricter test of the model.
 
-*Interactive maps and charts, code, and full methods: see the other pages of this site. Code: the project GitHub repository.*
+**Website:** <https://mohamadalabbas-phd.github.io/MUSA-5500-Final-Project/>  
+**Code:** <https://github.com/MohamadAlAbbas-PhD/MUSA-5500-Final-Project>

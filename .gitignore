@@ -24,3 +24,6 @@ __pycache__/
 *_files/libs/
 
 **/*.quarto_ipynb
+
+# presentation drafts (kept local)
+presentation/
